@@ -59,8 +59,8 @@ window.OTICA_CONFIG = {
      mostrarGaleria: false esconde as fotos antigas do Instagram (modelos com
      vários óculos na mesma foto) quando a loja já tiver produtos cadastrados. */
   supabase: {
-    url: "https://nzlslpcbmpgjnsscjnnc.supabase.co",
-    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im56bHNscGNibXBnam5zc2Nqbm5jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwOTM3OTgsImV4cCI6MjEwNzY2OTc5OH0.0IlvOC8-i8NpyszEui8KGY995mKHXlFi0fRvdQGyHwk",
+    url: "https://umjosdymrnjbyrhuqlqc.supabase.co",
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVtam9zZHltcm5qYnlyaHVxbHFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NTMyMjIsImV4cCI6MjExNDIyOTIyMn0.1eOtg0Md7pOX0YmGcCO-GjW3wtlArYb4Mf0iNjOuDnc",
     bucket: "produtos",
   },
   catalogo: {
