@@ -178,6 +178,7 @@
       '<button type="button" class="modal__close cart__close" data-fechar aria-label="Fechar carrinho" autofocus>' + ICO_X + "</button></div>" +
       '<div class="cart__body" id="cart-corpo"></div>' +
       '<div class="cart__foot" id="cart-rodape">' +
+        '<p class="cart__total" id="cart-total" hidden></p>' +
         '<div class="field"><label for="cart-nome">Seu nome <span class="req" aria-hidden="true">*</span></label>' +
         '<input id="cart-nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?"></div>' +
         '<div class="field"><label for="cart-obs">Observações do pedido</label>' +
@@ -271,6 +272,10 @@
   function lista() {
     var corpo = $("#cart-corpo", dlg), rod = $("#cart-rodape", dlg);
     rod.hidden = !itens.length;
+    var tot = $("#cart-total", dlg), soma = 0, completo = itens.length > 0;
+    itens.forEach(function (i) { if (i.preco == null) completo = false; else soma += Number(i.preco); });
+    tot.hidden = !completo;
+    tot.innerHTML = completo ? "<span>Total das armações <small>(lentes à parte)</small></span><strong>" + soma.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) + "</strong>" : "";
     if (!itens.length) {
       corpo.innerHTML = '<div class="cart__vazio"><p><strong>Seu carrinho está vazio.</strong></p><p>Escolha os óculos na coleção e toque em “Adicionar”.</p>' +
         '<a class="btn btn--primary" href="colecao.html">Ver coleção</a></div>';

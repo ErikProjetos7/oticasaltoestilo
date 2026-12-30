@@ -216,12 +216,14 @@
     root.innerHTML = '<div class="adm-top"><button type="button" class="chip" data-aba="lista" aria-pressed="true">Produtos</button>' +
       '<button type="button" class="chip" data-aba="pedidos" aria-pressed="false">Pedidos</button>' +
       '<button type="button" class="chip" data-aba="form" aria-pressed="false">Novo óculos</button>' +
+      '<button type="button" class="chip" data-aba="config" aria-pressed="false">Configurações</button>' +
       '<span class="adm-email">' + esc(s ? s.email : "") + "</span></div>" +
       '<p class="form-status" id="admMsg" role="status" aria-live="polite"></p><div id="admView"></div>';
     $$("[data-aba]").forEach(function (b) {
       b.addEventListener("click", function () {
         var a = b.getAttribute("data-aba");
         if (a === "form") novoForm();
+        else if (a === "config") { estado.aba = "config"; marcarAba("config"); aviso("", true); window.OticaAdminConfig.abrir($("#admView")); }
         else if (a === "pedidos") carregarPedidos();
         else { estado.aba = "lista"; carregarLista(); }
       });
@@ -417,6 +419,7 @@
       '<div class="field"><label for="fCat">Categoria <span class="req" aria-hidden="true">*</span></label><select id="fCat" required><option value="">Escolher…</option>' +
         CATS.map(function (c) { return '<option value="' + esc(c.id) + '"' + (p.categoria === c.id ? " selected" : "") + ">" + esc(c.nome) + "</option>"; }).join("") + "</select></div>" +
       '<div class="field"><label for="fPreco">Preço (opcional)</label><input id="fPreco" inputmode="decimal" value="' + esc(fmtPreco(p.preco)) + '" placeholder="Ex.: 189,90"></div>' +
+      '<div class="field"><label for="fPrecoAntigo">Preço antigo (opcional, mostra o selo de desconto)</label><input id="fPrecoAntigo" inputmode="decimal" value="' + esc(fmtPreco(p.preco_antigo)) + '" placeholder="Ex.: 229,90"></div>' +
       '<div class="field field--full"><label for="fDesc">Descrição (opcional)</label><textarea id="fDesc" rows="3" maxlength="600">' + esc(p.descricao) + "</textarea></div>" +
       '<div class="field field--full"><label class="adm-check"><input type="checkbox" id="fDest"' + (p.destaque ? " checked" : "") + '> Mostrar em destaque na página inicial</label></div>' +
       '<div class="field field--full"><label>Fotos <span class="req" aria-hidden="true">*</span> <span class="form-hint">(a primeira é a capa; até ' + MAX_FOTOS + ')</span></label>' +
@@ -489,6 +492,8 @@
     if (nome.length < 2) { statusForm("Informe o nome do modelo.", false); $("#fNome").focus(); return; }
     if (!cat) { statusForm("Escolha a categoria.", false); $("#fCat").focus(); return; }
     if (preco !== null && isNaN(preco)) { statusForm("Preço inválido. Use algo como 189,90.", false); $("#fPreco").focus(); return; }
+    var antigo = parsePreco($("#fPrecoAntigo").value);
+    if (antigo !== null && (isNaN(antigo) || preco === null || antigo <= preco)) { statusForm("O preço antigo precisa ser maior que o preço atual.", false); $("#fPrecoAntigo").focus(); return; }
     if (!estado.fotos.length) { statusForm("Adicione pelo menos uma foto.", false); return; }
     var editando = estado.editando, id = editando ? editando.id : uuid();
     estado.ocupado = true; $("#fSalvar").disabled = true;
@@ -508,6 +513,8 @@
         nome: nome, marca: $("#fMarca").value.trim() || null, modelo: $("#fModelo").value.trim() || null, categoria: cat,
         descricao: $("#fDesc").value.trim() || null, preco: preco, destaque: $("#fDest").checked, fotos: finais
       };
+      // só envia a coluna quando é usada (funciona mesmo antes de rodar configuracoes.sql)
+      if (antigo !== null || (editando && editando.preco_antigo != null)) dados.preco_antigo = antigo;
       if (editando) return SB.atualizarProduto(id, dados);
       dados.id = id;
       return SB.criarProduto(dados);

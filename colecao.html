@@ -20,10 +20,12 @@
 <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tema.css">
 <script defer src="js/config.js"></script>
 <script defer src="js/supabase.js"></script>
 <script defer src="js/catalogo.js"></script>
 <script defer src="js/carrinho.js"></script>
+<script defer src="js/vitrine.js"></script>
 <script defer src="js/main.js"></script>
 </head>
 <body>
@@ -68,6 +70,7 @@
     <div class="toolbar">
       <div class="chips" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
       <div class="toolbar__right">
+        <div class="select-wrap"><label class="sr-only" for="ordem">Ordenar</label><select id="ordem"><option value="">Ordenar: relevância</option><option value="novos">Novidades</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="ofertas">Maiores descontos</option></select></div>
         <div class="select-wrap" id="marcaWrap" hidden>
           <label class="sr-only" for="filtroMarca">Marca</label>
           <select id="filtroMarca"></select>

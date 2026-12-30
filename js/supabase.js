@@ -177,6 +177,16 @@
     return req("PATCH", "/rest/v1/pedidos?id=eq." + encodeURIComponent(id), { admin: true, body: j.body, headers: j.headers }).then(primeiro);
   };
 
+  /* ---------- configurações do site ---------- */
+  SB.lerConfig = function () {
+    return req("GET", "/rest/v1/config_site?select=dados&id=eq.1", {}).then(function (r) { return (r && r[0] && r[0].dados) || {}; });
+  };
+  SB.salvarConfig = function (dados) {
+    var j = json({ id: 1, dados: dados, atualizado_em: new Date().toISOString() });
+    j.headers.Prefer = "resolution=merge-duplicates,return=representation";
+    return req("POST", "/rest/v1/config_site", { admin: true, body: j.body, headers: j.headers });
+  };
+
   /* ---------- produtos ---------- */
   SB.listarProdutos = function (admin) {
     return req("GET", "/rest/v1/produtos?select=*&order=criado_em.desc" + (admin ? "" : "&ativo=eq.true"), { admin: !!admin });
@@ -226,7 +236,8 @@
       id: r.id, codigo: r.codigo || r.id, nome: r.nome || "", marca: r.marca || "", modelo: r.modelo || "",
       categoria: r.categoria || "", descricao: r.descricao || "", preco: r.preco == null ? null : Number(r.preco),
       imagem: galeria[0].imagem, largura: galeria[0].largura, altura: galeria[0].altura, alt: r.nome || "",
-      destaque: !!r.destaque, tipo: "produto", remoto: true
+      destaque: !!r.destaque, tipo: "produto", remoto: true,
+      precoAntigo: r.preco_antigo == null ? null : Number(r.preco_antigo), criado: r.criado_em || ""
     };
     if (galeria.length > 1) p.galeria = galeria;
     return p;

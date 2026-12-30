@@ -1,0 +1,132 @@
+/* ==========================================================================
+   tema.css — camada visual nova, por cima do style.css
+   ========================================================================== */
+:root { --radius: 16px; --container: 1280px; }
+
+/* botões e links */
+.btn { border-radius: 14px; border-width: 1.5px; letter-spacing: .01em; position: relative; overflow: hidden; }
+.btn:active, .chip:active, .icon-btn:active { transform: scale(.97); }
+.btn--primary { background: linear-gradient(180deg, color-mix(in srgb, var(--red) 90%, #fff), var(--red)); box-shadow: 0 6px 16px color-mix(in srgb, var(--red) 28%, transparent); }
+.btn--primary:hover { box-shadow: 0 10px 24px color-mix(in srgb, var(--red) 40%, transparent); }
+.btn--ghost { border-color: color-mix(in srgb, var(--head) 30%, transparent); }
+.link-arrow { padding: 8px 0; text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size .25s; }
+.link-arrow:hover { text-decoration: none; background-size: 100% 2px; }
+.conta-link { color: var(--accent-text) !important; font-weight: 700 !important; text-underline-offset: 3px; }
+.cart__limpar:hover { color: var(--accent-text); }
+.footer a { display: inline-block; padding: 2px 0; transition: color .2s, transform .2s; }
+.footer a:hover { text-decoration: none; color: #fff; transform: translateX(3px); }
+.footer__social a:hover { transform: translateY(-2px); }
+.nav a:not(.btn)[aria-current="page"] { background: color-mix(in srgb, var(--red) 10%, transparent); }
+
+/* avisos */
+.avisos { background: var(--navy); color: #fff; text-align: center; font-size: .82rem; font-weight: 600; letter-spacing: .03em; padding: 8px 16px; }
+.avisos span { display: inline-block; animation: rise .5s both; }
+
+/* carrossel */
+.car { position: relative; margin-top: 14px; }
+.car__trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 24px; }
+.car__trilho::-webkit-scrollbar, .fileira__trilho::-webkit-scrollbar, .circulos::-webkit-scrollbar { display: none; }
+.car__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 21 / 9; min-height: 300px; background: var(--img-bg); }
+.car__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.car__slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(75deg, rgba(8,14,24,.78), rgba(8,14,24,.15) 65%, transparent); }
+.car__txt { position: absolute; z-index: 1; left: 0; bottom: 0; max-width: 560px; padding: clamp(20px, 4vw, 56px); display: grid; gap: 12px; justify-items: start; }
+.car__txt h2 { color: #fff; font-size: clamp(1.7rem, 4vw, 3.2rem); }
+.car__txt p { color: rgba(255,255,255,.88); }
+.car__seta { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: #111; font-size: 1.7rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow-md); z-index: 2; }
+.car__seta--e { left: 14px; } .car__seta--d { right: 14px; }
+.car__pontos { position: absolute; right: 18px; bottom: 16px; display: flex; gap: 6px; z-index: 2; }
+.car__pontos button { width: 9px; height: 9px; border: 0; border-radius: 99px; background: rgba(255,255,255,.5); cursor: pointer; transition: width .25s; }
+.car__pontos button[aria-current="true"] { width: 26px; background: #fff; }
+
+/* benefícios e categorias */
+.beneficios { margin-top: 16px; }
+.beneficios ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.beneficios li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-weight: 600; font-size: .86rem; display: flex; gap: 10px; align-items: center; }
+.beneficios li::before { content: "✓"; flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--accent-text); }
+.circulos { display: flex; gap: 20px; overflow-x: auto; padding: 32px 0 4px; }
+.circulos a { flex: 0 0 auto; display: grid; justify-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: .86rem; text-align: center; margin-inline: auto; }
+.circulos img, .circulos b { width: clamp(78px, 10vw, 116px); height: clamp(78px, 10vw, 116px); border-radius: 50%; object-fit: cover; padding: 3px; border: 2px solid var(--red); background: var(--card); transition: transform .25s; }
+.circulos b { display: grid; place-items: center; font-size: 2rem; font-weight: 400; color: var(--accent-text); }
+.circulos a:hover img, .circulos a:hover b { transform: translateY(-4px); }
+
+/* fileiras e cartões */
+.fileira { padding-block: clamp(36px, 5vw, 64px); }
+.fileira__ctl { display: flex; align-items: center; gap: 10px; }
+.fileira__trilho { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 20px) / 4); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 6px 14px; scrollbar-width: none; }
+.fileira__trilho > * { scroll-snap-align: start; min-width: 0; }
+.product { border-radius: 20px; }
+.product__cta .btn { border-radius: 12px; }
+.selo { position: absolute; left: 10px; top: 10px; background: var(--red); color: #fff; font: 800 .76rem/1 var(--font-body); padding: 7px 10px; border-radius: 999px; }
+.product__price s, .modal__body .product__price s { color: var(--muted); font-weight: 500; font-size: .85em; margin-right: 4px; }
+.product__parcelas { font-size: .78rem; color: var(--muted); }
+.modal__body .product__price { font-size: 1.6rem; }
+.modal__body .product__price small { display: block; font-size: .85rem; font-weight: 500; color: var(--muted); }
+.modal__actions .btn { flex: 1 1 200px; }
+
+/* carrinho, conta, formulários */
+input, textarea, select { border-radius: 14px; }
+.cart__total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; color: var(--ink); }
+.cart__total small { display: block; color: var(--muted); }
+.cart__total strong { font: 700 1.4rem var(--font-body); color: var(--head); white-space: nowrap; }
+.cart__foot { max-height: 52%; overflow: auto; box-shadow: 0 -8px 24px rgba(0,0,0,.06); }
+.cart-item { border-radius: 20px; box-shadow: var(--shadow-sm); }
+.cart-item__top img { width: 76px; height: 92px; }
+label.radio { border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+label.radio:has(input:checked) { border-color: var(--red); background: color-mix(in srgb, var(--red) 6%, transparent); }
+.conta-abas { background: var(--line); padding: 4px; border-radius: 14px; }
+.conta-abas button { border: 0 !important; border-radius: 11px; }
+.conta-abas button[aria-pressed="true"] { background: var(--card); box-shadow: var(--shadow-sm); }
+
+/* campanha */
+dialog.promo { border: 0; padding: 0; margin: auto; width: min(420px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border-radius: 24px; background: var(--card); color: var(--ink); overflow: auto; text-align: center; box-shadow: var(--shadow-lg); }
+dialog.promo::backdrop { background: rgba(8,14,24,.7); }
+dialog.promo img { width: 100%; max-height: 38vh; object-fit: cover; }
+.promo__txt { padding: 26px 22px; display: grid; gap: 12px; }
+.promo__tempo { font-weight: 800; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.promo__cupom { border: 2px dashed var(--red); border-radius: 14px; background: none; color: inherit; padding: 12px; cursor: pointer; font: inherit; }
+.promo__cupom strong { display: block; font-size: 1.3rem; letter-spacing: .14em; }
+.promo__cupom span { font-size: .78rem; color: var(--muted); }
+#efeito { position: fixed; inset: 0; pointer-events: none; z-index: 95; overflow: hidden; }
+#efeito i { position: absolute; top: -24px; font-style: normal; animation: cai linear infinite; opacity: .75; }
+@keyframes cai { to { transform: translate(30px, 105vh) rotate(360deg); } }
+
+/* barra inferior */
+.tabbar { display: none; }
+@media (max-width: 1040px) {
+  .fileira__trilho { grid-auto-columns: calc((100% - 2 * 14px) / 3); gap: 14px; }
+}
+@media (max-width: 720px) {
+  body:not(.admin) { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar { display: flex; position: fixed; inset: auto 0 0; z-index: 110; background: var(--card); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -6px 20px rgba(0,0,0,.08); }
+  .tabbar a, .tabbar button { flex: 1; position: relative; display: grid; justify-items: center; gap: 2px; padding: 6px 0; min-height: 56px; border: 0; background: none; color: var(--muted); font: 600 .68rem var(--font-body); text-decoration: none; cursor: pointer; }
+  .tabbar [aria-current="page"] { color: var(--accent-text); }
+  .tabbar .cart-btn__n { top: 2px; right: 22%; }
+  .header__actions .cart-btn { display: none; }
+  .whats-float { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .fileira__trilho { grid-auto-columns: 62%; }
+  .fileira__ctl .icon-btn { display: none; }
+  .car__slide { aspect-ratio: 4 / 5; }
+  .car__seta { display: none; }
+  .car__pontos { left: 0; right: 0; justify-content: center; bottom: 10px; }
+  .car__txt { padding-bottom: 36px; }
+  .car__slide::after { background: linear-gradient(to top, rgba(8,14,24,.82), transparent 65%); }
+  .circulos { gap: 14px; }
+}
+
+/* painel */
+.cfg { display: grid; gap: 14px; }
+.cfg details { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 4px 18px; box-shadow: var(--shadow-sm); }
+.cfg summary { cursor: pointer; font-weight: 700; padding: 14px 0; min-height: 48px; }
+.cfg details > div { padding-bottom: 16px; }
+.cfg__item { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+.cfg__img { max-height: 110px; border-radius: 10px; margin-bottom: 8px; }
+.cfg__salvar { position: sticky; bottom: 0; background: var(--paper); padding: 12px 0; z-index: 5; }
+
+/* carrinho no celular: rola tudo junto, sem o rodapé cobrir os itens */
+@media (max-width: 600px) {
+  dialog.cart[open] { display: block; overflow: auto; }
+  dialog.cart .cart__head { position: sticky; top: 0; z-index: 3; }
+  dialog.cart .cart__body { overflow: visible; }
+  dialog.cart .cart__foot { max-height: none; box-shadow: none; }
+}
+#efeito i { opacity: .6; }

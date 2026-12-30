@@ -41,7 +41,7 @@
   }
   var ICO_WA = '<svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.8 11.8 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg>';
   var ICO_BAG = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>';
-  window.Otica = { esc: esc, nome: nome, waUrl: waUrl, openWhatsApp: openWhatsApp, icoWa: ICO_WA };
+  window.Otica = { esc: esc, nome: nome, waUrl: waUrl, openWhatsApp: openWhatsApp, icoWa: ICO_WA, aplicarDados: aplicarDados, card: cardProduto, marcar: marcarCarrinho };
 
   /* ---------- Tema claro/escuro (a classe inicial é aplicada no <head>) ---------- */
   var root = document.documentElement;
@@ -318,18 +318,31 @@
     }
     return '<button type="button" class="btn btn--primary ' + classes + '" data-add="' + esc(p.id) + '">' + ICO_BAG + "<span>Adicionar</span></button>";
   }
+  function desconto(p) {
+    return p.preco != null && p.precoAntigo > p.preco ? Math.round((1 - p.preco / p.precoAntigo) * 100) : 0;
+  }
+  function parcelas(v) {
+    var n = Math.min(12, Math.max(0, parseInt((CFG.loja || {}).parcelas, 10) || 0));
+    return v != null && n > 1 ? "em até " + n + "x de " + moeda(v / n) : "";
+  }
+  function precoHtml(p) {
+    if (p.preco == null) return "";
+    var par = parcelas(p.preco);
+    return '<p class="product__price">' + (desconto(p) ? "<s>" + moeda(p.precoAntigo) + "</s> " : "") + moeda(p.preco) + "</p>" +
+      (par ? '<p class="product__parcelas">' + par + "</p>" : "");
+  }
   function cardProduto(p) {
     var cat = catNome(p.categoria), n = fotosDe(p).length;
     var tag = (p.marca || cat || "");
     var meta = p.tipo === "galeria" ? "Foto da loja" : [p.modelo ? "Modelo " + p.modelo : "", "Cód. " + p.codigo].filter(Boolean).join(" · ");
     return '<article class="product">' +
       '<button type="button" class="product__media" data-abrir="' + esc(p.id) + '" aria-label="Ver detalhes: ' + esc(p.nome) + (n > 1 ? " (" + n + " fotos)" : "") + '">' + imgTag(p) +
-      (n > 1 ? '<span class="product__badge" aria-hidden="true">' + ICO_FOTOS + n + "</span>" : "") + "</button>" +
+      (n > 1 ? '<span class="product__badge" aria-hidden="true">' + ICO_FOTOS + n + "</span>" : "") + (desconto(p) ? '<span class="selo">-' + desconto(p) + "%</span>" : "") + "</button>" +
       '<div class="product__body">' +
         (tag ? '<span class="product__tag">' + esc(tag) + "</span>" : "") +
         '<h3 class="product__name">' + esc(p.nome) + "</h3>" +
         '<p class="product__meta">' + esc(meta) + "</p>" +
-        (p.preco != null ? '<p class="product__price">' + moeda(p.preco) + "</p>" : "") +
+        precoHtml(p) +
         '<div class="product__cta">' + botaoAcao(p, "btn--sm") + "</div>" +
       "</div></article>";
   }
@@ -420,7 +433,7 @@
     $("#pm-titulo", modal).textContent = p.nome;
     var meta = p.tipo === "galeria" ? "Foto da loja" : [p.modelo ? "Modelo " + p.modelo : "", "Cód. " + p.codigo].filter(Boolean).join(" · ");
     $("#pm-meta", modal).textContent = meta;
-    $("#pm-preco", modal).textContent = p.preco != null ? moeda(p.preco) : "";
+    $("#pm-preco", modal).innerHTML = p.preco != null ? (desconto(p) ? "<s>" + moeda(p.precoAntigo) + "</s> " : "") + moeda(p.preco) + (parcelas(p.preco) ? "<small>" + parcelas(p.preco) + "</small>" : "") : "";
     $("#pm-preco", modal).hidden = p.preco == null;
     var desc = $("#pm-desc", modal);
     desc.textContent = p.descricao || "";
@@ -490,6 +503,11 @@
     var grid = $("#produtos");
     if (!grid) return;
     var chipsEl = $("#filtros"), busca = $("#busca"), contagem = $("#contagem"), mais = $("#maisBtn"), vazio = $("#vazio");
+    var selOrdem = $("#ordem");
+    if (selOrdem) {
+      selOrdem.value = new URLSearchParams(window.location.search).get("ordem") || "";
+      selOrdem.addEventListener("change", function () { estado.n = POR_PAGINA; render(); });
+    }
     var selMarca = $("#filtroMarca"), marcaWrap = $("#marcaWrap"), aviso = $("#avisoCatalogo");
     var params = new URLSearchParams(window.location.search);
     var estado = { cat: params.get("cat") || "", marca: params.get("marca") || "", q: params.get("q") || "", n: POR_PAGINA };
@@ -532,8 +550,18 @@
         return tokens.every(function (tk) { return variantes(tk).some(function (x) { return texto.indexOf(x) !== -1; }); });
       });
     }
+    function ordenar(l) {
+      var o = selOrdem ? selOrdem.value : "";
+      if (o === "ofertas") return l.slice().sort(function (a, b) { return desconto(b) - desconto(a); });
+      if (o === "novos") return l.slice().sort(function (a, b) { return String(b.criado || "").localeCompare(String(a.criado || "")); });
+      if (o === "menor" || o === "maior") return l.slice().sort(function (a, b) {
+        if (a.preco == null) return 1; if (b.preco == null) return -1;
+        return o === "menor" ? a.preco - b.preco : b.preco - a.preco;
+      });
+      return l;
+    }
     function render() {
-      var lista = filtrados();
+      var lista = ordenar(filtrados());
       var mostrar = lista.slice(0, estado.n);
       grid.innerHTML = mostrar.map(cardProduto).join("");
       vazio.hidden = lista.length > 0;
@@ -572,6 +600,7 @@
     if (g) { var ct = $("#contagem"); if (ct) ct.textContent = "Carregando modelos…"; }
     window.OticaDados.carregar().then(function (lista) {
       PRODUTOS = lista;
+      setTimeout(function () { document.dispatchEvent(new CustomEvent("otica:produtos", { detail: lista })); }, 0);
       if (c) renderCategorias(c);
       if (m) renderMarcas(m);
       if (d) renderDestaques(d);
