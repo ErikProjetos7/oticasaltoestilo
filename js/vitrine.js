@@ -26,6 +26,33 @@
     loja: {}
   };
   window.OticaVitrine = { TEMAS: TEMAS, PADRAO: PADRAO };
+
+  var SUPORTE = "(71) 98475-6524";
+  var SUPORTE_URL = "https://wa.me/5571984756524?text=" + encodeURIComponent("Olá! Preciso de suporte no site da ótica.");
+  var TECNICO = /supabase|relation|column|schema|violates|polic|permission|JWT|PGRST|bucket|duplicate key|syntax|function|row.level|Erro \d{3}|\.sql|\.js|Failed|Invalid|Unauthorized|not found|payload|mime|undefined|null/i;
+  window.OticaUI = {
+    suporteUrl: SUPORTE_URL,
+    botaoSuporte: '<a class="btn btn--wa" href="' + SUPORTE_URL + '" target="_blank" rel="noopener">Falar com o suporte</a>',
+    amigavel: function (m) {
+      m = String(m || "");
+      return !m || TECNICO.test(m) ? "Não foi possível concluir. Fale com o suporte: " + SUPORTE + "." : m;
+    },
+    confirmar: function (pergunta, sim) {
+      return new Promise(function (ok) {
+        var d = document.createElement("dialog");
+        d.className = "promo pergunta";
+        d.setAttribute("aria-label", pergunta);
+        d.innerHTML = '<div class="promo__txt"><p></p><button type="button" class="btn btn--primary" data-r="1"></button><button type="button" class="btn btn--ghost" data-r="" autofocus>Cancelar</button></div>';
+        d.querySelector("p").textContent = pergunta;
+        d.querySelector("[data-r]").textContent = sim || "Confirmar";
+        function fim(v) { d.remove(); ok(v); }
+        d.addEventListener("click", function (e) { var b = e.target.closest("[data-r]"); if (b) fim(!!b.getAttribute("data-r")); else if (e.target === d) fim(false); });
+        d.addEventListener("cancel", function (e) { e.preventDefault(); fim(false); });
+        document.body.appendChild(d);
+        d.showModal();
+      });
+    }
+  };
   if (document.body.classList.contains("admin")) return;
 
   var conf = juntar(lerCache());

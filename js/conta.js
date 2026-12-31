@@ -122,7 +122,7 @@
   function status(msg, ok) {
     var el = corpo && $(".form-status", corpo);
     if (!el) return;
-    el.textContent = msg || "";
+    el.textContent = msg ? (ok || !window.OticaUI ? msg : window.OticaUI.amigavel(msg)) : "";
     el.className = "form-status" + (msg ? (ok ? " is-ok" : " is-error") : "");
   }
   function ocupado(form, sim) {
@@ -235,7 +235,7 @@
         ? (pedidos.length
             ? '<ul class="conta-pedidos">' + pedidos.map(pedidoHtml).join("") + "</ul>"
             : '<p class="form-hint">Você ainda não tem pedidos. Os pedidos que finalizar pelo WhatsApp com a conta ligada aparecem aqui.</p>')
-        : '<p class="form-status is-error">' + esc(pedidos.message) + "</p>";
+        : '<p class="form-status is-error">Não foi possível carregar os pedidos. Fale com o suporte: (71) 98475-6524.</p>';
       mostrar(
         "<p>" + (nome ? "Olá, <strong>" + esc(nome) + "</strong>." : "Olá!") + ' <span class="form-hint">' + esc(s.email) + "</span></p>" +
         '<form class="conta-form conta-sec" data-form="perfil" novalidate>' +

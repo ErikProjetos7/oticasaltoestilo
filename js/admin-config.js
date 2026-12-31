@@ -75,7 +75,7 @@
       bloco("cf-inicio", "🏠 Página inicial", campo("secoes.categorias", "Categorias em círculos", "check") + campo("secoes.ofertas", "Fileira de ofertas (produtos com preço antigo)", "check") +
         campo("secoes.novidades", "Fileira de novidades", "check") + campo("secoes.beneficios", "Faixa de vantagens", "check") +
         campo("beneficios", "Vantagens (uma por linha)", "lista") + campo("avisos", "Frases da barra do topo (uma por linha)", "lista")) +
-      bloco("cf-loja", "🏪 Dados da loja", '<p class="form-hint">Campo vazio usa o que está no js/config.js.</p><div class="adm-grid">' +
+      bloco("cf-loja", "🏪 Dados da loja", '<p class="form-hint">Campo vazio mantém a informação atual do site.</p><div class="adm-grid">' +
         campo("loja.whatsapp", "WhatsApp", "tel", "(71) 98120-7331") + campo("loja.instagram", "Instagram (link completo)", "url") + campo("loja.facebook", "Facebook (link completo)", "url") +
         campo("loja.endereco", "Endereço") + campo("loja.horario", "Horário") + campo("loja.email", "E-mail", "email") +
         campo("loja.parcelas", "Mostrar parcelamento em até (vezes)", "number", "0 = não mostrar") + "</div>") +
@@ -84,7 +84,7 @@
   }
   function status(m, ok) {
     var el = $("#cfgStatus");
-    if (el) { el.textContent = m; el.className = "form-status " + (ok ? "is-ok" : "is-error"); }
+    if (el) { el.textContent = ok ? m : window.OticaUI.amigavel(m); el.className = "form-status " + (ok ? "is-ok" : "is-error"); }
   }
   function reduzir(arq) {
     return new Promise(function (ok, erro) {
@@ -123,7 +123,7 @@
       var novo = b.getAttribute("data-novo"), ap = b.getAttribute("data-apagar"), mv = b.getAttribute("data-mover"), tirar = b.getAttribute("data-tirar");
       if (novo === "banners") dados.banners.push({ ativo: true });
       else if (novo === "campanhas") dados.campanhas.push({ id: Date.now().toString(36), ativa: true, popup: true });
-      else if (ap) { if (!window.confirm("Excluir este item?")) return; var p = ap.split("."); dados[p[0]].splice(+p[1], 1); }
+      else if (ap) { window.OticaUI.confirmar("Excluir este item?", "Sim, excluir").then(function (ok) { if (!ok) return; var p = ap.split("."); dados[p[0]].splice(+p[1], 1); desenhar(); }); return; }
       else if (mv) { var m = mv.split("."), i = +m[1]; if (!i) return; var l = dados[m[0]]; l.splice(i - 1, 0, l.splice(i, 1)[0]); }
       else if (tirar) gravar(tirar, "");
       else return;
@@ -147,7 +147,7 @@
         for (var k in d) dados[k] = d[k];
         el.innerHTML = ""; el.appendChild(alvo); ligar(); desenhar();
       }, function (err) {
-        el.innerHTML = '<div class="adm-card"><p><strong>Não consegui abrir as configurações.</strong></p><p>Rode o arquivo supabase/configuracoes.sql no SQL Editor do Supabase e tente de novo.</p><p class="form-hint">' + esc(err.message) + "</p></div>";
+        el.innerHTML = '<div class="adm-card"><p><strong>As configurações ainda não estão disponíveis.</strong></p><p>Fale com o suporte: (71) 98475-6524.</p>' + window.OticaUI.botaoSuporte + "</div>";
       });
     }
   };

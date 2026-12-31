@@ -226,8 +226,9 @@
     });
     $("#cart-enviar", dlg).addEventListener("click", finalizar);
     $("#cart-limpar", dlg).addEventListener("click", function () {
-      if (itens.length && !window.confirm("Remover todos os óculos do carrinho?")) return;
-      itens = []; gravar(); lista(); status("");
+      var limpar = function () { itens = []; gravar(); lista(); status(""); };
+      if (!itens.length || !window.OticaUI) { limpar(); return; }
+      window.OticaUI.confirmar("Remover todos os óculos do carrinho?", "Sim, remover").then(function (ok) { if (ok) limpar(); });
     });
   }
   /* mostra o convite para entrar (só se a loja usa Supabase) e preenche o nome da conta */

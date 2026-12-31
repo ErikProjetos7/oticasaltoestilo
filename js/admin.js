@@ -38,7 +38,7 @@
   function aviso(msg, ok) {
     var el = $("#admMsg");
     if (!el) return;
-    el.textContent = msg || "";
+    el.textContent = msg ? (ok ? msg : window.OticaUI.amigavel(msg)) : "";
     el.className = "form-status" + (msg ? (ok ? " is-ok" : " is-error") : "");
     if (msg && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
   }
@@ -206,8 +206,7 @@
   }
   function semConfig() {
     btnSair.hidden = true;
-    root.innerHTML = '<div class="adm-card"><h1>Painel não configurado</h1><p>Preencha <strong>supabase.url</strong> e <strong>supabase.anonKey</strong> em <code>js/config.js</code> ' +
-      '(passo a passo no README, seção “Painel de administração”).</p></div>';
+    root.innerHTML = '<div class="adm-card"><h1>Painel indisponível</h1><p>Fale com o suporte: (71) 98475-6524.</p>' + window.OticaUI.botaoSuporte + "</div>";
   }
 
   function mostrarPainel() {
@@ -292,7 +291,9 @@
     if (preco === null || isNaN(preco)) { aviso("Informe um preço válido, como 129,90.", false); return; }
     var alvo = estado.produtos.filter(function (p) { return !cat || p.categoria === cat; });
     if (!alvo.length) { aviso("Não há produtos nessa categoria.", false); return; }
-    if (!window.confirm("Definir " + moeda(preco) + " em " + alvo.length + " produto(s) " + (cat ? "da categoria “" + catNome(cat) + "”" : "de todas as categorias") + "?")) return;
+    window.OticaUI.confirmar("Definir " + moeda(preco) + " em " + alvo.length + " produto(s) " + (cat ? "da categoria “" + catNome(cat) + "”" : "de todas as categorias") + "?", "Sim, mudar o preço").then(function (ok) { if (ok) precoEmMassa(alvo, preco); });
+  }
+  function precoEmMassa(alvo, preco) {
     var feitos = 0;
     alvo.reduce(function (cadeia, p) {
       return cadeia.then(function () {
@@ -306,7 +307,7 @@
       setTimeout(function () { aviso(feitos + " produto(s) agora custam " + moeda(preco) + ".", true); }, 400);
     }, function (err) {
       carregarLista();
-      setTimeout(function () { tratarErro(err); aviso(feitos + " atualizado(s) antes do erro: " + err.message, false); }, 400);
+      setTimeout(function () { tratarErro(err); aviso(feitos + " atualizado(s). Não foi possível concluir o restante; fale com o suporte: (71) 98475-6524.", false); }, 400);
     });
   }
   function alternar(p) {
@@ -316,7 +317,9 @@
     }, tratarErro);
   }
   function excluir(p) {
-    if (!window.confirm("Excluir “" + p.nome + "” (" + p.codigo + ") e as fotos dele? Isso não pode ser desfeito.")) return;
+    window.OticaUI.confirmar("Excluir “" + p.nome + "” (" + p.codigo + ") e as fotos dele? Isso não pode ser desfeito.", "Sim, excluir").then(function (ok) { if (ok) apagar(p); });
+  }
+  function apagar(p) {
     SB.apagarProduto(p.id).then(function () {
       return Promise.all((p.fotos || []).map(function (f) { return f.path ? SB.apagarFoto(f.path) : null; }));
     }).then(function () { aviso("“" + p.nome + "” foi excluído.", true); carregarLista(); }, tratarErro);
@@ -440,7 +443,7 @@
   function statusForm(msg, ok) {
     var el = $("#fStatus");
     if (!el) return;
-    el.textContent = msg || "";
+    el.textContent = msg ? (ok ? msg : window.OticaUI.amigavel(msg)) : "";
     el.className = "form-status" + (msg ? (ok ? " is-ok" : " is-error") : "");
   }
   function addFoto(r) {

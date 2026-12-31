@@ -372,7 +372,7 @@
     $("#pm-count", modal).textContent = n > 1 ? (fotoIdx + 1) + " / " + n : "";
     $$("#pm-thumbs button", modal).forEach(function (b, k) {
       b.setAttribute("aria-current", k === fotoIdx ? "true" : "false");
-      if (k === fotoIdx && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "center" });
+      if (k === fotoIdx) b.parentNode.scrollLeft = b.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2;
     });
   }
   function abrirProduto(p) {
