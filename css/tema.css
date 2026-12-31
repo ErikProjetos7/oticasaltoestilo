@@ -180,3 +180,11 @@ dialog.pergunta .promo__txt p { font-weight: 700; font-size: 1.05rem; }
 .info-item > div { min-width: 0; flex: 1; }
 .info-item div > a:not([data-map]) { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 6px; padding: 8px 16px; border-radius: 999px; background: var(--red); color: #fff !important; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
 @media (max-width: 720px) { .contact form .btn { width: 100%; } }
+
+/* sem o quadrado azul ao tocar */
+html { -webkit-tap-highlight-color: transparent; }
+* { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, [role="button"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.info-item a, .prose a { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+/* contorno de foco fica só para quem navega com mouse e teclado */
+@media (hover: none) and (pointer: coarse) { a:focus, a:focus-visible, button:focus, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible, input[type="radio"]:focus-visible, input[type="checkbox"]:focus-visible { outline: none; } }
