@@ -188,3 +188,21 @@ a, button, summary, label, [role="button"] { -webkit-user-select: none; user-sel
 .info-item a, .prose a { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 /* contorno de foco fica só para quem navega com mouse e teclado */
 @media (hover: none) and (pointer: coarse) { a:focus, a:focus-visible, button:focus, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible, input[type="radio"]:focus-visible, input[type="checkbox"]:focus-visible { outline: none; } }
+
+/* celular: a barra de baixo já navega, então sem menu hambúrguer */
+@media (max-width: 720px) {
+  body:has(.tabbar) .menu-toggle, body:has(.tabbar) .nav { display: none; }
+  body:has(.tabbar) .header__actions { margin-left: auto; gap: 8px; }
+  body:has(.tabbar) .header__actions .theme-toggle { display: inline-flex; }
+  body:has(.tabbar) .header__cta { display: inline-flex; flex: none; min-height: 44px; padding: 8px 14px; font-size: .85rem; white-space: nowrap; }
+  body:has(.tabbar) .header .brand { min-width: 0; flex: 0 1 auto; }
+  body:has(.tabbar) .header .brand__name { font-size: .95rem; line-height: 1.15; }
+}
+@media (max-width: 380px) {
+  body:has(.tabbar) .header__in { gap: 8px; }
+  body:has(.tabbar) .header .brand { gap: 8px; }
+  body:has(.tabbar) .header .brand__logo { width: 40px; height: 40px; }
+  body:has(.tabbar) .header .brand__name { font-size: .82rem; }
+}
+@media (max-width: 1040px) { .header__actions { margin-left: auto; } }
+@media (max-width: 340px) { body:has(.tabbar) .header .brand__name { white-space: normal; max-width: 6.5em; } }
